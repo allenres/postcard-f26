@@ -19,3 +19,8 @@ jobs:
       - run: npm run lint
       - run: npm test
       - run: npm test -- --coverage
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: coverage
+          path: api/coverage
