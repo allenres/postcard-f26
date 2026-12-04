@@ -4,6 +4,10 @@ on:
   push:
     branches: [master]
 
+env:
+  IMAGE: us-west1-docker.pkg.dev/project-ec2a0843-4558-4cdb-a8a/postcard/api
+
+
 jobs:
   postcard:
     runs-on: ubuntu-latest
@@ -19,7 +23,7 @@ jobs:
       - run: npm run lint
       - run: npm run test
       - run: ls
-      
+
       - uses: google-github-actions/auth@v3
         with: 
           credentials_json: ${{ secrets.GCP_SA_KEY }}
